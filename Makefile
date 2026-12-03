@@ -2,7 +2,7 @@ NAME = libftprintf.a
 
 CFLAGS = -Wall -Werror -Wextra
 
-FILES = ft_printf.c
+FILES = ft_printf.c formatters.c
 
 OBJS = $(FILES:.c=.o)
 

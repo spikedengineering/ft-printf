@@ -3,7 +3,7 @@ _This project has been created as part of the 42 curriculum by ajose-al._
 # Description
 > ft\_printf - Because ft\_putnbr() and ft\_putstr() aren’t enough
 
-This project consists on recoding printf(). The main goal is to learn about using a variable number of arguments.
+This project consists on recoding printf(). The main goal is to learn about using variable number of arguments (variadic functions).
 
 # Instructions
 #### How to Compile the Library

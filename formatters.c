@@ -6,7 +6,7 @@
 /*   By: ajose-al <ajose-al@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 00:36:05 by ajose-al          #+#    #+#             */
-/*   Updated: 2026/12/03 01:30:34 by ajose-al         ###   ########.fr       */
+/*   Updated: 2026/12/03 03:49:02 by ajose-al         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,12 @@
 
 size_t	ft_putchar(char c)
 {
-	write(STDOUT, &c, 1);
-	return (1);
+	return (write(STDOUT, &c, 1));
 }
 
 size_t	ft_putstr(char *s)
 {
-	int	i;
+	size_t	i;
 
 	if (!s)
 		return (0);
@@ -38,7 +37,7 @@ size_t	ft_unsigned_putnbr(unsigned int n, size_t bytecount)
 	char	character;
 
 	if (n >= 10)
-		ft_putnbr(n / 10, bytecount + 1);
+		bytecount += ft_unsigned_putnbr(n / 10, 1);
 	character = (n % 10) + '0';
 	write(STDOUT, &character, 1);
 	return (bytecount);
@@ -58,18 +57,21 @@ size_t	ft_putnbr(int n, size_t bytecount)
 	sign = (n > 0) - (n < 0);
 	n *= sign;
 	if (sign == -1)
+	{
 		write(STDOUT, "-", 1);
+		bytecount++;
+	}
 	if (n >= 10)
-		ft_putnbr(n / 10, bytecount + 1);
+		bytecount += ft_putnbr(n / 10, 1);
 	character = (n % 10) + '0';
 	write(STDOUT, &character, 1);
 	return (bytecount);
 }
 
-size_t	ft_putdectohex(int decimal, unsigned int isupper)
+size_t	ft_putdectohex(long decimal, unsigned int isupper)
 {
 	char	character;
-	int		remainders[8];
+	int		remainders[16];
 	size_t	i;
 	size_t	bytecount;
 
