@@ -6,7 +6,7 @@
 /*   By: ajose-al <ajose-al@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 23:11:40 by ajose-al          #+#    #+#             */
-/*   Updated: 2026/12/03 22:27:00 by ajose-al         ###   ########.fr       */
+/*   Updated: 2026/12/04 05:05:54 by ajose-al         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,11 +32,7 @@ int	ft_printf(const char *format, ...)
 			else if (format[i + 1] == 's')
 				bytecount += ft_putstr(va_arg(ap, char *));
 			else if (format[i + 1] == 'p')
-			{
-				write(STDOUT, "0x", 2);
-				bytecount += 2;
-				bytecount += ft_putdectohex(va_arg(ap, unsigned long long), 0);
-			}
+				bytecount += ft_putdectohex(va_arg(ap, unsigned long), 0, 1);
 			else if (format[i + 1] == 'd')
 				bytecount += ft_putnbr(va_arg(ap, int));
 			else if (format[i + 1] == 'i')
@@ -44,9 +40,9 @@ int	ft_printf(const char *format, ...)
 			else if (format[i + 1] == 'u')
 				bytecount += ft_unsigned_putnbr(va_arg(ap, unsigned int));
 			else if (format[i + 1] == 'x')
-				bytecount += ft_putdectohex(va_arg(ap, int), 0);
+				bytecount += ft_putdectohex(va_arg(ap, int), 0, 0);
 			else if (format[i + 1] == 'X')
-				bytecount += ft_putdectohex(va_arg(ap, int), 1);
+				bytecount += ft_putdectohex(va_arg(ap, int), 1, 0);
 			else if (format[i + 1] == '%')
 				bytecount += ft_putchar('%');
 			else
@@ -72,16 +68,15 @@ int	main(void)
 	//unsigned int	birthyear = 2000;
 	//int				hex = 255255255;
 
-	int	ret =       printf(" %u ", -1);
+	int	ret =       printf(" %x ", -1);
 	printf("[DEBUG] printf return value: %d\n", ret);
 
-	int	ft_ret = ft_printf(" %u ", -1);
+	int	ft_ret = ft_printf(" %x ", -1);
 	printf("[DEBUG] ft_printf return value: %d\n", ft_ret);
 
 	//int	ret =       printf("My name is %s [%c] (%p) - %i, %d, %u, %x, %X.\n",
 	//		name, name[0], &name, age, age, birthyear, hex, hex);
 	//printf("[DEBUG] printf return value: %d\n", ret);
-
 	//int	ft_ret = ft_printf("My name is %s [%c] (%p) - %i, %d, %u, %x, %X.\n",
 	//		name, name[0], &name, age, age, birthyear, hex, hex);
 	//printf("[DEBUG] ft_printf return value: %d\n", ft_ret);

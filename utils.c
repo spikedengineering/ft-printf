@@ -6,13 +6,32 @@
 /*   By: ajose-al <ajose-al@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/06 10:10:10 by ajose-al          #+#    #+#             */
-/*   Updated: 2026/12/04 00:41:24 by ajose-al         ###   ########.fr       */
+/*   Updated: 2026/12/04 05:04:32 by ajose-al         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <unistd.h>
 
-size_t	get_num_length(int number)
+size_t	get_unum_len(unsigned int number)
+{
+	size_t			length;
+	unsigned int	division;
+	unsigned int	result;
+
+	length = 1;
+	result = 1;
+	division = 10;
+	while (result > 0 && division <= 1000000000)
+	{
+		result = number / division;
+		if (result > 0)
+			length++;
+		division *= 10;
+	}
+	return (length);
+}
+
+size_t	get_num_len(int number)
 {
 	size_t	length;
 	int		division;
@@ -60,13 +79,10 @@ void	print_digit(int digit)
 	write(1, &printable_ascii_digit, 1);
 }
 
-#include <stdio.h>
 void	print_unsigned_digit(unsigned int digit)
 {
 	unsigned int	printable_ascii_digit;
 
-	printf("\n-=%d=-\n", digit);
 	printable_ascii_digit = (unsigned int)digit + '0';
-	printf("\n-=%d=-\n", printable_ascii_digit);
 	write(1, &printable_ascii_digit, 1);
 }

@@ -38,6 +38,7 @@ cc -Wall -Werror -Wextra your_program_file.c -L. -lftprintf
 
 # Resources
 - https://www.man7.org/linux/man-pages/man3/printf.3.html
+- https://www.man7.org/linux/man-pages/man3/va_arg.3.html
 
 ## AI Usage
 Although I'm not against AI; I do not directly use or recommend its usage for learning things you take seriously.

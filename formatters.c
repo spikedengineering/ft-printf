@@ -6,7 +6,7 @@
 /*   By: ajose-al <ajose-al@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 00:36:05 by ajose-al          #+#    #+#             */
-/*   Updated: 2026/12/03 22:37:52 by ajose-al         ###   ########.fr       */
+/*   Updated: 2026/12/04 05:04:21 by ajose-al         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ size_t	ft_putstr(char *s)
 	size_t	i;
 
 	if (!s)
-		return (0);
+		return (write(STDOUT, "(null)", 6));
 	i = 0;
 	while (s[i])
 	{
@@ -32,7 +32,6 @@ size_t	ft_putstr(char *s)
 	return (i);
 }
 
-#include <stdio.h>
 size_t	ft_unsigned_putnbr(unsigned int nb)
 {
 	unsigned int	trimmed_digits;
@@ -41,7 +40,7 @@ size_t	ft_unsigned_putnbr(unsigned int nb)
 	size_t			length;
 	size_t			i;
 
-	length = get_num_length(nb);
+	length = get_unum_len(nb);
 	previous_digits = 0;
 	i = 1;
 	while (i <= length)
@@ -63,7 +62,7 @@ size_t	ft_putnbr(int nb)
 	size_t	length;
 	size_t	i;
 
-	length = get_num_length(nb);
+	length = get_num_len(nb);
 	previous_digits = 0;
 	i = 1;
 	if (nb < 0)
@@ -83,30 +82,31 @@ size_t	ft_putnbr(int nb)
 	return (i - 1);
 }
 
-size_t	ft_putdectohex(long decimal, unsigned int isupper)
+size_t	ft_putdectohex(unsigned long decimal, int isupper, int prepend0x)
 {
-	char	character;
-	int		remainders[16];
-	size_t	i;
-	size_t	bytecount;
+	unsigned long	remainders[32];
+	size_t			i;
+	size_t			bytecount;
 
+	if (!decimal && prepend0x)
+		return (write(STDOUT, "(nil)", 5));
+	if (!decimal && !prepend0x)
+		return (write(STDOUT, "0", 1));
+	bytecount = 0;
+	if (prepend0x)
+		bytecount += write(STDOUT, "0x", 2);
 	i = 0;
 	while (decimal > 0)
 	{
-		remainders[i] = ((((double)decimal / 16.0) - (decimal / 16)) * 16);
+		remainders[i++] = ((((double)decimal / 16.0) - (decimal / 16)) * 16);
 		decimal /= 16;
-		i++;
 	}
-	bytecount = 0;
-	while (i > 0)
+	while (i-- > 0)
 	{
-		i--;
 		if (isupper)
-			character = "0123456789ABCDEF"[remainders[i]];
+			bytecount += write(STDOUT, &"0123456789ABCDEF"[remainders[i]], 1);
 		else
-			character = "0123456789abcdef"[remainders[i]];
-		write(STDOUT, &character, 1);
-		bytecount++;
+			bytecount += write(STDOUT, &"0123456789abcdef"[remainders[i]], 1);
 	}
 	return (bytecount);
 }
